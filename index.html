@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111518">
+  <title>Neon Coast — Open City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Neon Coast open-world driving game">
+    <canvas id="game" aria-label="Neon Coast game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span><span>NEON<span class="brand-light">COAST</span><small>STATE OF SUNSHINE</small></span></div>
+      <div class="top-center"><span class="live-dot"></span><span id="district-label">OCEAN DRIVE</span><i></i><span id="clock">19:42</span></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="mission-card" id="mission-card">
+      <div class="mission-top"><span class="mission-tag"><b>●</b> STREET JOB</span><span id="job-number">01 / 03</span></div>
+      <div class="mission-title" id="mission-title">A QUICK FAVOR</div>
+      <div class="mission-copy" id="mission-copy">Pick up the package. Keep it clean.</div>
+      <div class="mission-reward"><span>CONTRACT PAY</span><strong id="reward">$2,400</strong></div>
+      <div class="mission-progress"><span id="mission-progress"></span></div>
+    </section>
+    <section class="player-panel">
+      <div class="player-name"><span class="avatar">R</span><span><b>RILEY SANTOS</b><small>FREE ROAMER</small></span></div>
+      <div class="cash"><small>AVAILABLE CASH</small><strong id="cash">$8,450</strong></div>
+      <div class="health-row"><span>HEALTH</span><div class="health-track"><i id="health-bar"></i></div><b id="health-value">100</b></div>
+    </section>
+    <section class="wanted" aria-label="Wanted level"><span>WANTED</span><div id="stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div></section>
+    <section class="map-panel" id="map-panel"><canvas id="minimap" width="180" height="180"></canvas><div class="map-caption"><span class="map-pulse"></span> BAY CITY <b>·</b> FL</div></section>
+    <div class="objective" id="objective"><span class="objective-icon">◎</span><span><b id="objective-title">HEAD TO THE PICKUP</b><small id="objective-sub">FOLLOW THE GOLD MARKER</small></span><kbd id="distance">— m</kbd></div>
+    <div class="vehicle-hud hidden" id="vehicle-hud"><div class="vehicle-label"><span>VEHICLE</span><b id="vehicle-name">PHOENIX GT</b></div><div class="speed"><strong id="speed">000</strong><small>KM/H</small></div><div class="gear">GEAR <b id="gear">N</b></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="crosshair" id="crosshair">+</div>
+    <div class="controls-hint" id="controls-hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>E</kbd> ENTER / EXIT <span>·</span> <kbd>SHIFT</kbd> SPRINT <span>·</span> <kbd>M</kbd> MAP</div>
+    <div class="mobile-controls" id="mobile-controls"><div class="mobile-pad"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div><button class="mobile-action" data-action="interact">ENTER<br><small>CAR</small></button><button class="mobile-action boost" data-action="boost">BOOST</button></div>
+    <div class="start-screen" id="start-screen">
+      <div class="start-sun"></div><div class="start-content">
+        <div class="edition">A BAY CITY STORY <span>—</span> VOL. 01</div>
+        <h1>NEON<br><em>COAST</em></h1>
+        <p class="start-copy">The city is yours after dark.</p>
+        <button id="start-button"><span>ENTER THE CITY</span><b>↗</b></button>
+        <div class="start-foot"><span>AN ORIGINAL OPEN-WORLD ADVENTURE</span><span>WASD TO MOVE · E TO DRIVE</span></div>
+      </div>
+      <div class="start-side">26° 07' N &nbsp; 80° 08' W</div>
+    </div>
+    <div class="pause-screen hidden" id="pause-screen"><div class="pause-box"><span>NEON COAST</span><h2>TAKE A BREATHER.</h2><p>The city isn't going anywhere.</p><button id="resume-button">BACK TO THE STREETS <b>↗</b></button><small>PRESS ESC TO RESUME</small></div></div>
+    <div class="completion-screen hidden" id="completion-screen"><div class="completion-box"><span>CONTRACT COMPLETE</span><h2>THE NIGHT<br>IS STILL YOUNG.</h2><p>All jobs cleared. Bay City is yours.</p><button id="free-roam-button">KEEP EXPLORING <b>↗</b></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
